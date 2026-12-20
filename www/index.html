@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><title>DECK WARS</title><link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@600;800&display=swap" rel="stylesheet">
+<meta name="claude:search" content="DECK WARS는 두 개의 덱으로 DJ 믹싱을 하며 AI와 점수를 겨루는 리듬 배틀 게임 프로토타입이다. 로컬 음악 파일을 불러오거나 내장 데모 곡으로 크로스페이더, EQ, FX, 퍼포먼스 패드를 조작한다. 네온 클럽 스타일의 가로형 DJ 콘솔 화면이다.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+:root{color-scheme:dark;--bg:#05030f;--pn:#120a24;--a:#ff3df0;--b:#19e3ff;--y:#ffd0f5;--t:#eee;--g:#8a7fb0;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--t);font-family:system-ui,sans-serif;background-image:radial-gradient(circle at 50% 40%,#3a0a5a55,transparent 65%),repeating-linear-gradient(105deg,#19e3ff00 0 40px,#19e3ff33 40px 46px,#19e3ff00 46px 110px,#ff3df033 110px 114px,#0000 114px 190px,#2a3cff44 190px 200px);background-size:100% 100%,420px 420px;animation:st 6s linear infinite}@keyframes st{to{background-position:0 0,-420px 420px}}
+h1{margin:6px;text-align:center;font-family:Orbitron,system-ui,sans-serif;font-size:22px;letter-spacing:8px;color:var(--y);text-shadow:2px 0 var(--b),-2px 0 var(--a)}
+.top{display:flex;justify-content:space-around;align-items:center;padding:4px 8px;font-weight:700}
+.sc{font-size:26px;font-variant-numeric:tabular-nums}.p1{color:var(--a)}.p2{color:var(--b)}
+#time{font-size:28px}#msg{text-align:center;height:34px;font-size:24px;font-weight:800;color:#fff;text-shadow:0 0 10px var(--b)}
+.main{display:flex;flex-wrap:wrap;gap:8px;padding:8px;justify-content:center}
+.deck,.mix{background:linear-gradient(160deg,#ff3df01a,#05030f99);padding:12px;flex:1 1 230px;max-width:340px}
+.mix{--c:var(--y)}.deck,.mix{border:1px solid color-mix(in srgb,var(--c) 70%,transparent);box-shadow:0 0 18px color-mix(in srgb,var(--c) 40%,transparent),inset 0 0 22px color-mix(in srgb,var(--c) 18%,transparent);border-radius:22px;backdrop-filter:blur(4px)}.deck.A{transform:perspective(1100px) rotateY(9deg)}.deck.B{transform:perspective(1100px) rotateY(-9deg)}
+.plat{width:190px;height:190px;margin:10px auto;border-radius:50%;background:radial-gradient(circle,#fff 0 5%,var(--c) 5% 18%,#2a0a4a 18% 30%,color-mix(in srgb,var(--c) 75%,#fff) 30% 100%);box-shadow:0 0 0 8px #0000,0 0 0 10px color-mix(in srgb,var(--c) 70%,transparent),0 0 40px var(--c),0 0 90px color-mix(in srgb,var(--c) 60%,transparent);position:relative}
+.plat::after{content:"";position:absolute;inset:40%;border-radius:50%;background:var(--c)}
+.plat::before{content:"";position:absolute;left:50%;top:4px;width:3px;height:30px;background:#fff}
+.spin{animation:sp 1.8s linear infinite}@keyframes sp{to{transform:rotate(360deg)}}
+.A{--c:var(--a)}.B{--c:var(--b)}.plat{touch-action:none;cursor:grab}
+.eqf{display:flex;gap:8px;align-items:flex-end;margin:8px 0}.eqrow{display:flex;flex:1;gap:4px;justify-content:space-around}
+.kn{text-align:center}.kn label,.vwrap label{text-align:center;font-family:Orbitron,system-ui,sans-serif;letter-spacing:1px}
+.kb{width:46px;height:46px;border-radius:50%;margin:0 auto 2px;background:radial-gradient(circle at 35% 30%,#3a2d63,#0c0818);border:2px solid var(--c);position:relative;touch-action:none;transform:rotate(var(--r,0deg))}
+.kb::after{content:"";position:absolute;left:50%;top:3px;width:3px;height:14px;margin-left:-1.5px;background:var(--c)}
+.vwrap{text-align:center}input.vf{writing-mode:vertical-lr;direction:rtl;width:30px;height:100px;-webkit-appearance:none;appearance:none;background:linear-gradient(#000,#000) center/4px 100% no-repeat;margin:0}
+input.vf::-webkit-slider-thumb{-webkit-appearance:none;width:30px;height:14px;background:var(--c);border-radius:2px;box-shadow:0 0 8px var(--c)}
+input.vf::-moz-range-thumb{width:30px;height:14px;background:var(--c);border:0;border-radius:2px}
+.xfbar{display:flex;align-items:center;gap:10px;max-width:680px;margin:0 auto 14px;padding:0 16px;font-family:Orbitron,system-ui,sans-serif;font-weight:800}.xfbar b:first-child{color:var(--a);text-shadow:0 0 10px var(--a)}.xfbar b:last-child{color:var(--b);text-shadow:0 0 10px var(--b)}
+input#xf{flex:1;width:auto;-webkit-appearance:none;appearance:none;height:30px;background:linear-gradient(#fff,#fff) center/2px 18px no-repeat,linear-gradient(90deg,var(--a),var(--b)) center/100% 4px no-repeat}
+input#xf::-webkit-slider-thumb{-webkit-appearance:none;width:22px;height:30px;background:var(--y);border-radius:2px;box-shadow:0 0 10px var(--y)}
+input#xf::-moz-range-thumb{width:22px;height:30px;background:var(--y);border:0;border-radius:2px}
+body::after{content:"";position:fixed;inset:0;pointer-events:none;background:radial-gradient(circle,transparent 55%,#000a)}
+.top,#time,.sc{font-family:Orbitron,system-ui,sans-serif}.keyrow{display:flex;gap:6px;align-items:center}.keyrow span{flex:1;text-align:center;font-weight:700}
+button,.file{background:#0000;color:var(--t);border:1.5px solid var(--c,#ff3df0);border-radius:999px;padding:10px;font-family:Orbitron,system-ui,sans-serif;font-weight:600;font-size:12px;letter-spacing:1px;box-shadow:0 0 8px color-mix(in srgb,var(--c,#ff3df0) 50%,transparent),inset 0 0 8px color-mix(in srgb,var(--c,#ff3df0) 30%,transparent)}
+.file{display:block;text-align:center;margin-bottom:6px;font-size:12px}.file input{display:none}
+.row{display:flex;gap:6px;margin:6px 0}.row>*{flex:1}
+button.on{background:var(--c,#fff);color:#000}button:active{transform:scale(.95)}
+label{font-size:11px;color:var(--g);display:block}input[type=range]{width:100%}
+.name{font-size:12px;color:var(--g);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-align:center}
+.pads{display:grid;grid-template-columns:1fr 1fr;gap:6px}.pads button{aspect-ratio:1;height:auto;max-width:84px;margin:auto;width:100%;border-radius:50%;font-size:11px;border-color:var(--y)}
+canvas{width:100%;height:50px;background:#0003;border-radius:8px}
+.big{background:linear-gradient(90deg,var(--a),var(--b));color:#000;border:0;font-size:16px;width:100%;padding:12px}
+input[type=number]{width:70px;background:#0008;color:#fff;border:1px solid #555;border-radius:6px;padding:4px}
+</style></head><body>
+<h1>DECK WARS</h1>
+<div class="top"><div>YOU<div class="sc p1" id="s1">0</div></div><div><div id="time">60</div><div id="combo" style="font-size:12px;text-align:center">COMBO ×0</div></div><div>AI<div class="sc p2" id="s2">0</div></div></div>
+<div id="msg">시작 버튼을 누르세요</div>
+<div class="main">
+<div class="deck A" id="dA"></div>
+<div class="mix">
+<canvas id="cv" width="300" height="50"></canvas>
+<label>CROSSFADER (A ↔ B)</label><input type="range" id="xf" min="0" max="100" value="50">
+<div class="pads" id="pads"></div>
+<div class="row"><button id="am" style="border-color:#fff">⚡ AUTO MATCH (BPM+박자)</button></div><div class="row"><button class="big" id="go">▶ BATTLE START (60s)</button></div>
+<div class="name" id="info">턴테이블을 손으로 잡고 돌려 비트를 맞춰보세요! AUTO MATCH로 자동 싱크</div>
+</div>
+<div class="deck B" id="dB"></div>
+</div>
+<script>
+const AC=new (window.AudioContext||window.webkitAudioContext)();
+(()=>{const x=document.getElementById('xf'),lb=x.previousElementSibling,bar=document.createElement('div');bar.className='xfbar';bar.innerHTML='<b>A</b>';bar.appendChild(x);bar.insertAdjacentHTML('beforeend','<b>B</b>');document.querySelector('.main').after(bar);lb.remove()})();
+const master=AC.createGain(),an=AC.createAnalyser();an.fftSize=64;master.connect(an);an.connect(AC.destination);
+function demo(bpm,root){const sr=AC.sampleRate,beat=60/bpm,n=32,len=Math.floor(sr*beat*n),b=AC.createBuffer(1,len,sr),d=b.getChannelData(0);
+for(let k=0;k<n;k++){const t0=Math.floor(k*beat*sr);
+for(let i=0;i<sr*.3&&t0+i<len;i++){const t=i/sr;d[t0+i]+=Math.sin(2*Math.PI*(50+110*Math.exp(-t*30))*t)*Math.exp(-t*8)*.8;d[t0+i]+=Math.sin(2*Math.PI*root*[1,1,1.5,1.33][k%4]*t)*Math.exp(-t*4)*.25}
+const h=t0+Math.floor(beat*sr/2);for(let i=0;i<sr*.05&&h+i<len;i++)d[h+i]+=(Math.random()*2-1)*Math.exp(-i/sr*80)*.2}return b}
+const decks={};
+function mk(id,bpm,root){
+const el=document.getElementById('d'+id);
+el.innerHTML=`<div class="name" id="n${id}">DEMO TRACK ${id}</div><label class="file">🎵 내 폰 음악 불러오기<input type="file" accept="audio/*" id="f${id}"></label>
+<div class="plat" id="p${id}"></div>
+<div class="row"><button id="pl${id}">PLAY</button><button id="cu${id}">CUE</button><button id="sy${id}">SYNC</button></div>
+<div class="row"><label>BPM <input type="number" id="b${id}" value="${bpm}"></label><button id="fx${id}">FX: OFF</button></div>
+<div class="eqf"><div class="eqrow"><div class="kn"><input class="knob" type="range" id="lo${id}" min="-20" max="10" value="0"><label>BASS</label></div>
+<div class="kn"><input class="knob" type="range" id="mi${id}" min="-20" max="10" value="0"><label>MID</label></div>
+<div class="kn"><input class="knob" type="range" id="hi${id}" min="-20" max="10" value="0"><label>TREBLE</label></div></div>
+<div class="vwrap"><input class="vf" type="range" id="fl${id}" min="0" max="100" value="100"><label>FILTER</label></div></div><label>KEY (템포 유지)</label><div class="keyrow"><button id="kd${id}">♭</button><span id="kv${id}">0</span><button id="ku${id}">♯</button></div>`;
+const D={buf:demo(bpm,root),off:0,t0:0,rate:1,playing:false,fx:false};
+const lo=AC.createBiquadFilter();lo.type='lowshelf';lo.frequency.value=200;
+const mi=AC.createBiquadFilter();mi.type='peaking';mi.frequency.value=1000;
+const hi=AC.createBiquadFilter();hi.type='highshelf';hi.frequency.value=3000;
+const fl=AC.createBiquadFilter();fl.type='lowpass';fl.frequency.value=20000;
+const g=AC.createGain(),dl=AC.createDelay(1),fb=AC.createGain(),wet=AC.createGain();
+dl.delayTime.value=.3;fb.gain.value=.45;wet.gain.value=0;
+lo.connect(mi);mi.connect(hi);hi.connect(fl);fl.connect(g);fl.connect(dl);dl.connect(fb);fb.connect(dl);dl.connect(wet);wet.connect(g);g.connect(master);
+Object.assign(D,{lo,mi,hi,fl,g,wet,id,grid:0,key:0,angle:0,touch:false});
+const inn=AC.createGain(),dry=AC.createGain(),vm=AC.createGain(),po=AC.createGain();vm.gain.value=0;
+inn.connect(dry);dry.connect(po);vm.connect(po);po.connect(lo);
+const rb=AC.createBuffer(1,8000,8000),wb=AC.createBuffer(1,8000,8000),rd=rb.getChannelData(0),wd=wb.getChannelData(0);
+for(let i=0;i<8000;i++){rd[i]=i/8000;wd[i]=Math.pow(Math.sin(Math.PI*i/8000),2)}
+const vs=[0,.5].map(o=>{const dl=AC.createDelay(.5),mg=AC.createGain(),vg=AC.createGain(),r=AC.createBufferSource(),w=AC.createBufferSource();r.buffer=rb;w.buffer=wb;r.loop=w.loop=true;vg.gain.value=0;r.connect(mg);mg.connect(dl.delayTime);w.connect(vg.gain);inn.connect(dl);dl.connect(vg);vg.connect(vm);r.start(0,o);w.start(0,o);return{dl,mg,r,w}});
+D.setKey=k=>{D.key=k;const r=Math.pow(2,k/12),up=r>1,f=Math.abs(r-1)/.1;dry.gain.value=k?0:1;vm.gain.value=k?1:0;vs.forEach(v=>{v.r.playbackRate.value=f||.01;v.w.playbackRate.value=f||.01;v.dl.delayTime.value=up?.1:0;v.mg.gain.value=up?-.1:.1})};
+D.bpm=()=>+document.getElementById('b'+id).value||120;
+D.pos=()=>{const p=D.off+(D.playing?(AC.currentTime-D.t0)*D.rate:0);return p%D.buf.duration};
+D.start=()=>{D.src=AC.createBufferSource();D.src.buffer=D.buf;D.src.loop=true;D.src.playbackRate.value=D.rate;D.src.connect(inn);D.src.start(0,D.off);D.t0=AC.currentTime;D.playing=true;ui()};
+D.stop=()=>{if(!D.playing)return;D.off=D.pos();D.src.stop();D.playing=false;ui()};
+D.base=1;D.setRate=(r,tmp)=>{if(D.playing){D.off=D.pos();D.t0=AC.currentTime}D.rate=r;if(!tmp)D.base=r;if(D.src)D.src.playbackRate.value=r};
+const $=s=>document.getElementById(s+id);
+function ui(){$('pl').classList.toggle('on',D.playing);$('pl').textContent=D.playing?'PAUSE':'PLAY'}
+$('pl').onclick=()=>{AC.resume();D.playing?D.stop():D.start()};
+$('cu').onclick=()=>{AC.resume();const w=D.playing;D.stop();D.off=0;if(w)D.start()};
+$('sy').onclick=()=>{const o=decks[id=='A'?'B':'A'];if(!o)return;D.setRate(o.bpm()*o.rate/D.bpm());$('sy').classList.add('on');setTimeout(()=>$('sy').classList.remove('on'),300)};
+$('b').onchange=()=>{D.rate=1;D.setRate(1)};
+$('fx').onclick=()=>{D.fx=!D.fx;wet.gain.value=D.fx?.6:0;$('fx').textContent='FX: '+(D.fx?'ECHO':'OFF');$('fx').classList.toggle('on',D.fx);if(D.fx)add(50,'FX!')};
+$('lo').oninput=e=>lo.gain.value=+e.target.value;$('mi').oninput=e=>mi.gain.value=+e.target.value;$('hi').oninput=e=>hi.gain.value=+e.target.value;
+$('fl').oninput=e=>fl.frequency.value=100*Math.pow(200,e.target.value/100);
+$('f').onchange=async e=>{const f=e.target.files[0];if(!f)return;AC.resume();try{const b=await AC.decodeAudioData(await f.arrayBuffer());const w=D.playing;D.stop();D.buf=b;D.off=0;D.rate=1;D.base=1;const r=detect(b);$('b').value=r.bpm.toFixed(1);D.grid=r.grid;$('n').textContent=f.name+' · '+r.bpm.toFixed(1)+' BPM';if(w)D.start()}catch(x){$('n').textContent='불러오기 실패'}};
+D.seek=t=>{const w=D.playing,L=D.buf.duration;if(w){D.src.stop();D.playing=false}D.off=((t%L)+L)%L;if(w)D.start()};
+const pl=$('p');let la=0,lt=0;
+const ang=e=>{const r=pl.getBoundingClientRect();return Math.atan2(e.clientY-r.top-r.height/2,e.clientX-r.left-r.width/2)};
+pl.onpointerdown=e=>{AC.resume();pl.setPointerCapture(e.pointerId);D.touch=true;la=ang(e);lt=performance.now();if(D.playing)D.setRate(.02,true)};
+pl.onpointermove=e=>{if(!D.touch)return;const a=ang(e),now=performance.now();let da=a-la;if(da>Math.PI)da-=2*Math.PI;if(da<-Math.PI)da+=2*Math.PI;D.angle+=da*57.3;
+if(D.playing){const w=da/(2*Math.PI)*1000/Math.max(now-lt,8)/.55;D.setRate(Math.max(.02,Math.min(3,D.base*w+.02)),true)}
+else{const L=D.buf.duration;D.off=((D.off+da/(2*Math.PI)*1.8)%L+L)%L}
+la=a;lt=now};
+pl.onpointerup=pl.onpointercancel=()=>{if(!D.touch)return;D.touch=false;if(D.playing)D.setRate(D.base)};
+$('kd').onclick=()=>key(-1);$('ku').onclick=()=>key(1);
+function key(d){const k=Math.max(-6,Math.min(6,D.key+d));D.setKey(k);$('kv').textContent=(k>0?'+':'')+k;if(battle)add(40,'KEY '+(k>0?'+':'')+k)}
+decks[id]=D}
+mk('A',120,55);mk('B',128,65);
+function xf(){const v=document.getElementById('xf').value/100;decks.A.g.gain.value=Math.cos(v*Math.PI/2);decks.B.g.gain.value=Math.sin(v*Math.PI/2)}
+let lastX=50;document.getElementById('xf').oninput=e=>{const c=Math.abs(e.target.value-50)<6;if(c){e.target.value=50;if(!window._c&&navigator.vibrate)navigator.vibrate(12)}window._c=c;xf();if(battle&&both()&&Math.abs(e.target.value-lastX)>3){add(8);lastX=+e.target.value}};xf();
+const both=()=>decks.A.playing&&decks.B.playing;
+// battle
+let battle=false,s1=0,s2=0,combo=0,left=60,tm;
+const $$=id=>document.getElementById(id);
+function say(t){$$('msg').textContent=t}
+function add(p,t){if(!battle)return;s1+=Math.round(p*(1+Math.min(combo,20)/10));$$('s1').textContent=s1;if(t)say(t)}
+function hit(){let best=9;for(const k in decks){const D=decks[k];if(!D.playing)continue;const bt=60/D.bpm(),ph=((D.pos()-D.grid)%bt+bt)%bt,e=Math.min(ph,bt-ph)/D.rate;best=Math.min(best,e)}
+if(best==9){say('덱을 재생하세요');return}
+if(best<.06){combo++;add(300,'PERFECT!')}else if(best<.12){combo++;add(150,'GOOD')}else{combo=0;say(battle?'MISS':'MISS (연습)')}
+$$('combo').textContent='COMBO ×'+combo}
+const pads=[['CLAP',1800,'noise'],['LASER',1200,'sweep'],['HORN',440,'saw'],['KICK',60,'kick']];
+pads.forEach(([n,f,ty])=>{const b=document.createElement('button');b.textContent=n;b.onclick=()=>{AC.resume();sfx(f,ty);hit()};$$('pads').appendChild(b)});
+function sfx(f,ty){const t=AC.currentTime,g=AC.createGain();g.connect(master);g.gain.setValueAtTime(.6,t);g.gain.exponentialRampToValueAtTime(.001,t+.35);
+if(ty=='noise'){const b=AC.createBuffer(1,AC.sampleRate*.2,AC.sampleRate),d=b.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1;const s=AC.createBufferSource();s.buffer=b;s.connect(g);s.start(t);return}
+const o=AC.createOscillator();o.type=ty=='saw'?'sawtooth':'sine';o.frequency.setValueAtTime(f,t);if(ty=='sweep')o.frequency.exponentialRampToValueAtTime(100,t+.3);if(ty=='kick')o.frequency.exponentialRampToValueAtTime(30,t+.3);o.connect(g);o.start(t);o.stop(t+.4)}
+$$('go').onclick=()=>{AC.resume();if(battle)return;battle=true;s1=s2=combo=0;left=60;$$('s1').textContent=$$('s2').textContent=0;say('FIGHT!');
+tm=setInterval(()=>{left-=.5;$$('time').textContent=Math.ceil(left);
+if(both()&&Math.abs(decks.A.bpm()*decks.A.rate-decks.B.bpm()*decks.B.rate)<1.5)add(20,'IN SYNC');
+if(both()&&Math.abs(decks.A.bpm()*decks.A.rate-decks.B.bpm()*decks.B.rate)<1.5){let d=Math.abs(frac(decks.A)-frac(decks.B));d=Math.min(d,1-d);if(d<.08)add(40,'PHASE LOCK')}s2+=Math.round(15+Math.random()*35);$$('s2').textContent=s2;
+if(left<=0){clearInterval(tm);battle=false;say(s1>s2?'🏆 YOU WIN!':s1<s2?'AI WINS...':'DRAW');$$('go').textContent='▶ REMATCH'}},500)};
+function frac(D){const bt=60/D.bpm();return(((D.pos()-D.grid)%bt)+bt)%bt/bt}
+$$('am').onclick=()=>{AC.resume();const A=decks.A,B=decks.B;let L=A,F=B;if(!A.playing&&B.playing){L=B;F=A}
+if(!L.playing){say('먼저 한쪽 덱을 재생하세요');return}
+F.setRate(L.bpm()*L.rate/F.bpm());if(!F.playing)F.start();
+let d=frac(L)-frac(F);if(d>.5)d-=1;if(d<-.5)d+=1;F.seek(F.pos()+d*60/F.bpm());
+say('AUTO MATCH ✔ '+(L.bpm()*L.rate).toFixed(1)+' BPM');add(100)};
+function detect(ab){const d=ab.getChannelData(0),sr=ab.sampleRate,hop=Math.floor(sr/200),n=Math.min(Math.floor(d.length/hop),9000),e=new Float32Array(n),o=new Float32Array(n);
+for(let i=0;i<n;i++){let s=0;for(let j=0;j<hop;j+=2){const v=d[i*hop+j];s+=v*v}e[i]=Math.sqrt(s)}
+for(let i=1;i<n;i++)o[i]=Math.max(0,e[i]-e[i-1]);
+let best=0,bl=100;const ac=[];for(let l=60;l<=180;l++){let s=0;for(let i=l;i<n;i++)s+=o[i]*o[i-l];ac[l]=s;if(s>best){best=s;bl=l}}
+if(bl>60&&bl<180){const a=ac[bl-1],m=ac[bl],c=ac[bl+1];bl+=.5*(a-c)/(a-2*m+c||1)}
+let bpm=12000/bl;while(bpm>165)bpm/=2;while(bpm<80)bpm*=2;
+const pf=12000/bpm;let bp=0,bs=-1;for(let p=0;p<pf;p++){let s=0;for(let k=0;p+k*pf<n;k++)s+=o[Math.round(p+k*pf)]||0;if(s>bs){bs=s;bp=p}}
+return{bpm,grid:bp/200}}
+// viz
+const cv=$$('cv'),c=cv.getContext('2d'),buf=new Uint8Array(an.frequencyBinCount);
+document.querySelectorAll('input.knob').forEach(inp=>{const k=document.createElement('div');k.className='kb';inp.style.display='none';inp.after(k);const mn=+inp.min,mx=+inp.max;let y0=null,v0=0;
+const dr=()=>k.style.setProperty('--r',(-135+(inp.value-mn)/(mx-mn)*270)+'deg');dr();
+k.onpointerdown=e=>{k.setPointerCapture(e.pointerId);y0=e.clientY;v0=+inp.value};
+k.onpointermove=e=>{if(y0===null)return;inp.value=Math.max(mn,Math.min(mx,v0+(y0-e.clientY)/100*(mx-mn)));inp.dispatchEvent(new Event('input'));dr()};
+k.onpointerup=k.onpointercancel=()=>{y0=null};
+k.ondblclick=()=>{inp.value=0;inp.dispatchEvent(new Event('input'));dr()}});
+let lf=performance.now();(function draw(){const nw=performance.now(),dt=(nw-lf)/1000;lf=nw;for(const k in decks){const D=decks[k];if(!D.touch&&D.playing)D.angle+=dt*198*D.rate;document.getElementById('p'+k).style.transform='rotate('+D.angle+'deg)'}an.getByteFrequencyData(buf);c.clearRect(0,0,300,50);const w=300/buf.length;buf.forEach((v,i)=>{c.fillStyle=i%2?'#19e3ff':'#ff3df0';c.fillRect(i*w,50-v/5.2,w-2,v/5.2)});requestAnimationFrame(draw)})();
+</script></body></html>
